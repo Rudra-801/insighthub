@@ -1,0 +1,34 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { login, me, register } from '../controllers/authController.js';
+import { protect } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+const r = Router();
+r.post(
+  '/register',
+  validate(
+    z.object({
+      body: z.object({
+        name: z.string().min(2).max(60),
+        email: z.email(),
+        password: z.string().min(8).max(72),
+      }),
+      params: z.any(),
+      query: z.any(),
+    })
+  ),
+  register
+);
+r.post(
+  '/login',
+  validate(
+    z.object({
+      body: z.object({ email: z.email(), password: z.string().min(8).max(72) }),
+      params: z.any(),
+      query: z.any(),
+    })
+  ),
+  login
+);
+r.get('/me', protect, me);
+export default r;

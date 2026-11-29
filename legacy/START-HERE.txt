@@ -1,0 +1,29 @@
+INSIGHTHUB V5 — FULL-STACK MONGODB BUILD
+
+BACKEND: Node.js + Express + MongoDB + Mongoose
+AUTH: bcrypt password hashing + JWT + role-based admin authorization
+CONTENT: MongoDB-backed article CRUD, categories, search, views and drafts
+SECURITY: Helmet, rate limiting, mongo sanitization, HPP, Zod validation
+
+SETUP
+1. Install MongoDB locally OR create MongoDB Atlas.
+2. Copy backend/.env.example to backend/.env
+3. Set MONGODB_URI and replace JWT_SECRET.
+4. Run: npm install
+5. Run: npm --prefix backend install
+6. Run once: npm --prefix backend run seed
+7. Run: npm start
+8. Open: http://127.0.0.1:5500
+
+Admin after seed (development default):
+admin@insighthub.dev / Admin123!
+Change ADMIN_PASSWORD before public deployment.
+
+VIVA CHECK
+- GET /api/health
+- Register/login and refresh session
+- Admin creates/edits/deletes article
+- Refresh browser: article remains because MongoDB persists it
+- Search/category pages read articles from REST API
+
+Do not use Live Server for the full-stack demo.
