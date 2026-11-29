@@ -2,7 +2,7 @@
 
 A full-stack editorial blog platform built with **React + Vite**, **Node.js + Express** and **MongoDB**.
 
-![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Rudra-801/insighthub/actions/workflows/ci.yml/badge.svg)
 
 ## Features
 
