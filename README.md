@@ -77,6 +77,16 @@ Watch the [recorded walkthrough](demos/InsightHub-walkthrough.webm) for article 
 
 Run `npm run build` from the root. The frontend build is written to `frontend/dist`. Render uses `render.yaml` for the backend. Set `CLIENT_URL` to the deployed frontend origin. Firebase Hosting serves the React build from `frontend/dist`. Set `VITE_API_URL` to the Render API URL ending in `/api` before building. Use the Firebase site origin for Render's `CLIENT_URL`.
 
-The deployment needs a Git remote connected to both hosts and a MongoDB deployment reachable from Render. Set `MONGODB_URI` to that database and use the public frontend origin for `CLIENT_URL`. To seed demo content, run the backend seed against the deployment database with its own `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Use the same database as the deployed API so the admin and sample articles appear in the hosted app.
+Render deploys the backend from GitHub and needs a MongoDB Atlas connection with valid database credentials. Set `MONGODB_URI` to that database and use the public frontend origin for `CLIENT_URL`. To seed demo content, run the backend seed against the deployment database with its own `ADMIN_EMAIL` and `ADMIN_PASSWORD`. Use the same database as the deployed API so the admin and sample articles appear in the hosted app.
+
+Build and deploy the React edition after the Render health endpoint returns HTTP 200:
+
+```powershell
+$env:VITE_API_URL = 'https://insighthub-hr2j.onrender.com/api'
+npm run build
+firebase deploy --only hosting --project codecollab-rudra
+```
+
+The standalone edition can be published separately with `firebase deploy --only hosting --project codecollab-rudra --config firebase.demo.json`. It saves changes in the browser.
 
 © 2026 Rudra Sharma

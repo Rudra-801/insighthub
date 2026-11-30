@@ -1,0 +1,7 @@
+{
+  "hosting": {
+    "site": "insighthub-rudra",
+    "public": "frontend/go-live",
+    "ignore": ["README-GO-LIVE.txt", "**/.*"]
+  }
+}

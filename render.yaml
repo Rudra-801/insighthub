@@ -1,7 +1,8 @@
 services:
   - type: web
-    name: insighthub-api
-    env: node
+    name: insighthub
+    runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm ci
     startCommand: npm start
@@ -15,7 +16,7 @@ services:
         sync: false
       - key: JWT_SECRET
         generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
       - key: CLIENT_URL
-        sync: false
-
-
+        value: https://insighthub-rudra.web.app,https://insighthub-rudra.firebaseapp.com
