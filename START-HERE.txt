@@ -1,0 +1,13 @@
+InsightHub — Rudra Sharma
+
+VS Code Go Live
+1. Open the InsightHub folder.
+2. Right-click frontend/index.html and select Open with Live Server.
+3. The standalone edition loads from frontend/go-live/.
+   Demo admin: admin@insighthub.dev / Admin123!
+
+React + Express + MongoDB
+Follow README.md for setup. On the configured local Windows workspace run:
+  .\scripts\Start-Local.ps1 -Seed
+
+Open http://localhost:5173. The full-stack admin credentials are in backend/.env.
